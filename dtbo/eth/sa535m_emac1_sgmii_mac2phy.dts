@@ -1,0 +1,21 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "sa535m-eth-ioss.dtsi"
+
+/ {
+	model = "sa535m_emac1_sgmii_mac2phy";
+	compatible = "qcom,echo";
+	qcom,msm-id = <703 0x10000>;
+	qcom,board-id = <0x10030 0x0>, <0x10030 0x20000>;
+};
+
+/* Configure emac1 for SGMII mode (MAC-to-PHY via SerDes) */
+&emac1 {
+	phy-mode = "sgmii";
+};

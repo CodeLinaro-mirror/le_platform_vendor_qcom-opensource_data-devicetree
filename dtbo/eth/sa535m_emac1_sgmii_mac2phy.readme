@@ -1,0 +1,11 @@
+# emac1_sgmii_mac2phy
+
+Switches EMAC1 on SA535M to SGMII for use with a C45 PHY via SerDes.
+
+## Platform
+- SoC: SA535M (`msm-id = 703`)
+- Board variants: EMMC TDP (`0x10030 0x0`), NAND TDP (`0x10030 0x20000`)
+
+## EMAC1
+- Interface: SGMII (`sgmii`)
+- SerDes: `serdes1` / `pcs1` enabled (from base DT)
