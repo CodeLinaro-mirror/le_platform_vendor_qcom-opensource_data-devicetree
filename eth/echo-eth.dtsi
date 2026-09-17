@@ -171,6 +171,8 @@
 	memory-region = <&emac0_smmu_region>;
 	qcom,iommu-dma = "fastmap";
 	qcom,iommu-geometry = <0x0 0x20000000 0x0 0x20000000>;
+	label = "eth0";
+	device_type = "network";
 };
 
 &emac1 {
@@ -182,6 +184,8 @@
 	memory-region = <&emac1_smmu_region>;
 	qcom,iommu-dma = "fastmap";
 	qcom,iommu-geometry = <0x0 0x20000000 0x0 0x20000000>;
+	label = "eth1";
+	device_type = "network";
 };
 
 &emac2 {
@@ -192,4 +196,12 @@
 	memory-region = <&emac2_smmu_region>;
 	qcom,iommu-dma = "fastmap";
 	qcom,iommu-geometry = <0x0 0x20000000 0x0 0x20000000>;
+	label = "eth2";
+	device_type = "network";
+};
+
+&{/aliases} {
+	emac0 = "/soc/qcom,emac0@22300000";
+	emac1 = "/soc/qcom,emac1@22380000";
+	emac2 = "/soc/qcom,emac2@22400000";
 };
