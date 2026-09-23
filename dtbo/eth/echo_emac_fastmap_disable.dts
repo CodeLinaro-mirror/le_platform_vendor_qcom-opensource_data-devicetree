@@ -1,0 +1,28 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+/ {
+	model = "Qualcomm Technologies, Inc. echo IDP QMP5 EMAC fastmap=off";
+	compatible = "qcom,echo-idp",
+			"qcom,echo", "qcom,idp";
+	qcom,msm-id = <701 0x10000>, <787 0x10000>;
+	qcom,board-id = <0x2010022 0x0>,<0x2020022 0x0>,<0x2030022 0x0>;
+};
+
+/* Disable DMA fastmap on all EMAC instances. */
+&emac0 {
+	qcom,iommu-dma = "atomic";
+};
+
+&emac1 {
+	qcom,iommu-dma = "atomic";
+};
+
+&emac2 {
+	qcom,iommu-dma = "atomic";
+};
