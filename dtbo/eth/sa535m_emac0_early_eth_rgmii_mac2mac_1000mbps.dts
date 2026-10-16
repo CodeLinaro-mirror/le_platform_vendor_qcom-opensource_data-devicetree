@@ -1,0 +1,17 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+#include "sa535m_emac0_rgmii_mac2mac_1000mbps.dts"
+
+/ {
+        model = "sa535m_emac0_early_eth_rgmii_mac2mac_1000mbps";
+};
+
+&emac0 {
+        ipv4-addr = "192.168.225.10";
+        ipv6-addr = "fe80::1";
+        qcom,early-eth-en;
+};
+
