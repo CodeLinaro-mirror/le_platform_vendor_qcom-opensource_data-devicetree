@@ -1,0 +1,9 @@
+# sa535m_emac0_early_eth_rgmii_mac2mac_1000mbps
+
+Extends `sa535m_emac0_rgmii_mac2mac_1000mbps` with early-eth support on EMAC0.
+
+## Changes
+- Model: `SA535M TDP Early ETH RGMII MAC2MAC`
+- Early-eth: enabled (`qcom,early-eth-en`)
+- IPv4 address: `192.168.225.10`
+- IPv6 address: `fe80::1`
