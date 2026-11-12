@@ -9,7 +9,7 @@
 #include "echo-eth.dtsi"
 
 / {
-	model = "Qualcomm Technologies, Inc. SA535M TDP RGMII emac0 mac2mac speed=1000";
+	model = "sa535m_emac0_rgmii_mac2mac_1000mbps";
 	compatible = "qcom,echo";
 	qcom,msm-id = <703 0x10000>;
 	qcom,board-id = <0x10030 0x0>, <0x10030 0x20000>;

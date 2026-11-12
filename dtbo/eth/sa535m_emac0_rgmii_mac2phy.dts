@@ -9,7 +9,7 @@
 #include "echo-eth.dtsi"
 
 / {
-	model = "Qualcomm Technologies, Inc. SA535M TDP RGMII MAC2PHY";
+	model = "sa535m_emac0_rgmii_mac2phy";
 	compatible = "qcom,echo";
 	qcom,msm-id = <703 0x10000>;
 	qcom,board-id = <0x10030 0x0>, <0x10030 0x20000>;
