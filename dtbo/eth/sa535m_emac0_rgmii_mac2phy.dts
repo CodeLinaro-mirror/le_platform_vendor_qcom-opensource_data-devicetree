@@ -6,7 +6,7 @@
 /dts-v1/;
 /plugin/;
 
-#include "echo-eth.dtsi"
+#include "sa535m-eth-ioss.dtsi"
 
 / {
 	model = "sa535m_emac0_rgmii_mac2phy";
