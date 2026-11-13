@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "sa535m-eth-ioss.dtsi"
+
+/ {
+	model = "sa535m_emac0_rgmii_mac2mac_100mbps_txc_phase_shift";
+	compatible = "qcom,echo";
+	qcom,msm-id = <703 0x10000>;
+	qcom,board-id = <0x10030 0x0>, <0x10030 0x20000>;
+};
+
+/*
+ * Configure emac0 for RGMII MAC-to-MAC mode (no PHY, fixed-link) at 100 Mbps,
+ * with the TXC output phase shifted by 90 degrees.
+ */
+&emac0 {
+	pinctrl-0 = <&emac0_pin_rgmii_txc
+			&emac0_pin_rgmii_txd0
+			&emac0_pin_rgmii_txd1
+			&emac0_pin_rgmii_txd2
+			&emac0_pin_rgmii_txd3
+			&emac0_pin_rgmii_tx_ctl
+			&emac0_pin_rgmii_rxc
+			&emac0_pin_rgmii_rxd0
+			&emac0_pin_rgmii_rxd1
+			&emac0_pin_rgmii_rxd2
+			&emac0_pin_rgmii_rxd3
+			&emac0_pin_rgmii_rx_ctl>;
+	pinctrl-1 = <&emac0_pin_rgmii_txc
+			&emac0_pin_rgmii_txd0
+			&emac0_pin_rgmii_txd1
+			&emac0_pin_rgmii_txd2
+			&emac0_pin_rgmii_txd3
+			&emac0_pin_rgmii_tx_ctl
+			&emac0_pin_rgmii_rxc
+			&emac0_pin_rgmii_rxd0
+			&emac0_pin_rgmii_rxd1
+			&emac0_pin_rgmii_rxd2
+			&emac0_pin_rgmii_rxd3
+			&emac0_pin_rgmii_rx_ctl>;
+
+	/*
+	 * On the echo-ethqos driver (ethqos_configure_echo()), the RGMII
+	 * delay/DLL registers are hardcoded per speed and not gated by this
+	 * phy-mode string, so "rgmii"/"rgmii-id"/"rgmii-rxid"/"rgmii-txid"
+	 * are all functionally identical here.
+	 */
+	phy-mode = "rgmii-rxid";
+
+	/* No PHY present in mac2mac mode; drop the MDIO-managed phy-handle */
+	/delete-property/ phy-handle;
+
+	/*
+	 * Shift the RGMII TXC output by 90 degrees. With no PHY in the path to
+	 * re-time the interface, Tx data is otherwise not guaranteed to settle
+	 * before the clock edge sampled by the link partner. Consumed by
+	 * ethqos_configure_txc_phase_shift(), which acts at 100 Mbps only.
+	 */
+	qcom,rgmii-txc-phase-shift;
+
+	fixed-link {
+		speed = <100>;
+		full-duplex;
+	};
+};
