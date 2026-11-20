@@ -7,7 +7,7 @@
 /plugin/;
 
 #include <dt-bindings/interrupt-controller/arm-gic.h>
-#include <dt-bindings/soc/qcom,ipcc.h>
+#include <dt-bindings/mailbox/qcom-ipcc.h>
 #include <dt-bindings/clock/qcom,rpmh.h>
 #include "smem-mailbox.dtsi"
 
