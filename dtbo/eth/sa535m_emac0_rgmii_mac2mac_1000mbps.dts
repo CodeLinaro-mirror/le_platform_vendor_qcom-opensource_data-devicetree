@@ -53,6 +53,9 @@
 	/* No PHY present in mac2mac mode; drop the MDIO-managed phy-handle */
 	/delete-property/ phy-handle;
 
+	/* No PHY reset required in MAC-to-MAC mode; set MDIO reset delays to zero. */
+	snps,reset-delays-us = <0 0 0>;
+
 	fixed-link {
 		speed = <1000>;
 		full-duplex;
