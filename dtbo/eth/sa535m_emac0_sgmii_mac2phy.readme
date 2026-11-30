@@ -1,0 +1,13 @@
+# sa535m_emac0_sgmii_mac2phy
+
+Switches EMAC0 on SA535M to SGMII for use with a PHY via SerDes.
+
+## Platform
+- SoC: SA535M (`msm-id = 703`)
+- Board variants: EMMC TDP (`0x10030 0x0`), NAND TDP (`0x10030 0x20000`)
+
+## EMAC0
+- Interface: SGMII (`sgmii`)
+- PHY: C45, MDIO address `0x0`
+- PHY reset: GPIO 96 (active low), delays `<1000 100000 221000>` microseconds
+- SerDes: `serdes0` / `pcs0` enabled by this overlay
