@@ -96,7 +96,7 @@
 			/* modem tables in IMEM */
 			<0x14683000 0x14683000 0x2000>;
 		qcom,ipa-q6-smem-size = <55296>;
-		qcom,iommu-dma = "atomic";
+		qcom,iommu-dma = "bypass";
 	};
 
 
