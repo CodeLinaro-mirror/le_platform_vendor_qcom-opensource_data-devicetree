@@ -1,0 +1,71 @@
+// SPDX-License-Identifier: BSD-3-Clause
+/*
+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
+ */
+
+/dts-v1/;
+/plugin/;
+
+#include "sa535m-eth-ioss.dtsi"
+
+/ {
+	model = "sa535m_emac0_usxgmii_mac2phy";
+	compatible = "qcom,echo";
+	qcom,msm-id = <703 0x10000>;
+	qcom,board-id = <0x10030 0x0>, <0x10030 0x20000>;
+};
+
+/* Configure emac0 for USXGMII mode (MAC-to-PHY via SerDes) */
+&emac0 {
+	pinctrl-0 = <&emac0_pin_rgmii_txc
+			&emac0_pin_rgmii_txd0
+			&emac0_pin_rgmii_txd1
+			&emac0_pin_rgmii_txd2
+			&emac0_pin_rgmii_txd3
+			&emac0_pin_rgmii_tx_ctl
+			&emac0_pin_rgmii_rxc
+			&emac0_pin_rgmii_rxd0
+			&emac0_pin_rgmii_rxd1
+			&emac0_pin_rgmii_rxd2
+			&emac0_pin_rgmii_rxd3
+			&emac0_pin_rgmii_rx_ctl
+			&emac0_mdc_active
+			&emac0_mdio_active
+			&emac0_rgmii_phy_reset_state_active>;
+	pinctrl-1 = <&emac0_pin_rgmii_txc
+			&emac0_pin_rgmii_txd0
+			&emac0_pin_rgmii_txd1
+			&emac0_pin_rgmii_txd2
+			&emac0_pin_rgmii_txd3
+			&emac0_pin_rgmii_tx_ctl
+			&emac0_pin_rgmii_rxc
+			&emac0_pin_rgmii_rxd0
+			&emac0_pin_rgmii_rxd1
+			&emac0_pin_rgmii_rxd2
+			&emac0_pin_rgmii_rxd3
+			&emac0_pin_rgmii_rx_ctl
+			&emac0_mdc_inactive
+			&emac0_mdio_inactive
+			&emac0_rgmii_phy_reset_state_inactive>;
+	phy-mode = "usxgmii";
+	snps,reset-gpio = <&tlmm 96 1>;
+	snps,reset-delays-us = <1000 100000 221000>;
+};
+
+&emac0_mdio {
+	#address-cells = <1>;
+	#size-cells = <0>;
+
+	emac0_phy {
+		compatible = "ethernet-phy-ieee802.3-c45";
+		reg = <0x0>;
+	};
+};
+
+&pcs0 {
+	status = "okay";
+};
+
+&serdes0 {
+	status = "okay";
+};

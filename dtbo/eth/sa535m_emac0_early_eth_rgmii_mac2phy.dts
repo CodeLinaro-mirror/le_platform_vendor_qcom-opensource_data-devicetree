@@ -6,7 +6,7 @@
 #include "sa535m_emac0_rgmii_mac2phy.dts"
 
 / {
-	model = "Qualcomm Technologies, Inc. SA535M TDP Early ETH RGMII MAC2PHY";
+	model = "sa535m_emac0_early_eth_rgmii_mac2phy";
 };
 
 &emac0 {

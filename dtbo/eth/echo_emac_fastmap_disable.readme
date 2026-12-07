@@ -1,0 +1,12 @@
+# echo_emac_fastmap_disable
+
+Disables DMA fastmap on all EMAC instances (emac0, emac1, emac2).
+
+## emac0
+- DMA mode: atomic
+
+## emac1
+- DMA mode: atomic
+
+## emac2
+- DMA mode: atomic

@@ -1,0 +1,25 @@
+# sa535m_emac0_rgmii_mac2mac_100mbps_txc_phase_shift
+
+Same as `sa535m_emac0_rgmii_mac2mac_100mbps`, plus the RGMII TXC phase shift:
+EMAC0 runs in RGMII MAC-to-MAC mode at 100 Mbps with the TXC output shifted
+by 90 degrees. Flash the plain `..._100mbps` overlay to get the same link
+without the shift.
+
+## Platform
+- SoC: SA535M (`msm-id = 703`)
+- Board variants: EMMC TDP (`0x10030 0x0`), NAND TDP (`0x10030 0x20000`)
+
+## EMAC0
+- Interface: RGMII (`rgmii`, no internal delay) — on the echo-ethqos driver
+  (`ethqos_configure_echo()`), the RGMII delay/DLL registers are hardcoded
+  per speed and not gated by the DT `phy-mode` string, so `rgmii`/`rgmii-id`/
+  `rgmii-rxid`/`rgmii-txid` are all functionally identical here.
+- Link: fixed-link, 100 Mbps full-duplex
+- MDIO/phy-handle: removed (no PHY to manage)
+- TXC phase shift: `qcom,rgmii-txc-phase-shift` — with no PHY in the path to
+  re-time the interface, Tx data is otherwise not guaranteed to settle before
+  the clock edge sampled by the link partner. Handled by
+  `ethqos_configure_txc_phase_shift()`, which adjusts DDR mode, the
+  `MAX_SPD_PRG_2` divider and the Rx-side swap/divider selects on top of the
+  per-speed IO macro programming. It acts at 100 Mbps only, so the property
+  is a no-op on the 10 and 1000 Mbps overlays.
